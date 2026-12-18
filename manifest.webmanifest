@@ -1,0 +1,18 @@
+{
+  "name": "STUDIO. Student Dashboard",
+  "short_name": "STUDIO.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f1eb",
+  "theme_color": "#eee8df",
+  "description": "A minimal student dashboard.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
