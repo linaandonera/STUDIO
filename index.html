@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee8df">
+  <meta name="description" content="A minimal student dashboard for assignments, deadlines, materials, subjects and notes.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>STUDIO. · Student Dashboard</title>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">YOUR STUDY SPACE</div><h1>STUDIO<span>.</span></h1></div>
+    <div class="top-actions"><button class="quiet" id="backupBtn">Backup</button><button class="primary" id="addTopBtn">＋ Add task</button></div>
+  </header>
+  <main>
+    <section class="semester-row">
+      <div><div class="eyebrow">CURRENT WORKSPACE</div><select id="semesterSelect" aria-label="Semester"></select></div>
+      <button class="quiet" id="newSemesterBtn">＋ Semester</button>
+    </section>
+    <section class="stats" id="stats"></section>
+    <nav class="tabs" aria-label="Main sections">
+      <button class="tab active" data-view="overview">Overview</button>
+      <button class="tab" data-view="tasks">Tasks</button>
+      <button class="tab" data-view="materials">Materials</button>
+      <button class="tab" data-view="subjects">Subjects</button>
+      <button class="tab" data-view="notes">Quick notes</button>
+    </nav>
+    <section id="view"></section>
+    <footer>STUDIO. <span>Simple tools for a busy semester.</span></footer>
+  </main>
+  <dialog id="editor">
+    <form method="dialog" id="editorForm">
+      <div class="dialog-head"><div><div class="eyebrow" id="formEyebrow">NEW ITEM</div><h2 id="formTitle">Add task</h2></div><button class="icon-btn" value="cancel" aria-label="Close">✕</button></div>
+      <div id="formFields" class="fields"></div>
+      <div class="dialog-actions"><button class="quiet" value="cancel">Cancel</button><button class="primary" id="saveBtn" value="save">Save</button></div>
+    </form>
+  </dialog>
+  <dialog id="backupDialog">
+    <form method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">YOUR DATA</div><h2>Backup & restore</h2></div><button class="icon-btn" value="cancel">✕</button></div>
+      <p class="muted">Your information is saved in this browser on this device. Export a backup regularly, especially before clearing browser data or changing phones.</p>
+      <div class="backup-actions"><button class="primary" id="exportBtn" value="none">Download backup (.json)</button><label class="upload-btn">Restore backup<input type="file" id="importFile" accept="application/json"></label></div>
+      <p class="tiny" id="backupMessage"></p>
+      <div class="dialog-actions"><button class="quiet" value="cancel">Close</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
